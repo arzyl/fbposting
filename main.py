@@ -40,7 +40,7 @@ verses = [
 ]
 
 verse_text = input("What will we share today: " )
-
+verse_text = verse_text.replace("\\n", "\n")
 # -------------------------
 # BACKGROUND
 # -------------------------
@@ -58,8 +58,8 @@ n_chars = len(verse_text)
 char_duration = 0.10  # 🔥 adjust typing speed here
 
 clips = []
-padding_x = int(video.w * 0.10)  # 15% margin
-padding_y = int(video.h * 0.10)
+padding_x = int(video.w * 0.12)  # 15% margin
+padding_y = int(video.h * 0.00)
 
 # typing animation
 for i in range(1, n_chars + 1):
@@ -73,7 +73,7 @@ for i in range(1, n_chars + 1):
         stroke_width=3,
         method="caption",
         size=(video.w - padding_x, video.h),
-        text_align="justify"
+        text_align="center"
     ).with_duration(char_duration)
 
     clips.append(clip)
@@ -92,7 +92,7 @@ final_clip = TextClip(
     stroke_width=3,
     method="caption",
     size=(video.w - padding_x, video.h),
-    text_align="justify"
+    text_align="center"
 ).with_duration(remaining_time)
 
 clips.append(final_clip)
@@ -119,23 +119,4 @@ final.write_videofile(
 
 print("Video Created:", output_path)
 
-def post_video(page_id,access_token, video_path,caption):
-    url = f"https://graph.facebook.com/v25.0/1213205911872644/videos"
 
-    files = {
-        "source": open("output/final_video.mp4","rb")
-    }
-    data = {
-        "description": "Genesis 1:1 - In the beginning God created the heaven and earth." ,
-        "access_token": "EAAge1NqZBgGQBRwhfmjNfoZCLVTmZCVsS2UC4OhfdHmUqOgyLSKsTd3WmVZChvrcmrkAS4G32M2WeOiKc1hLSfcrLweW6tau0Wdng214PY9LBdFXqZBmr76i0vtCAJqKN0zfdIqKyBBPXZBm45JOuXePi0fm0ZBP6I7Yxq67NW1abY7f6z21M6qfpEGb2SvCMlfmrQyQ3nE1cn2MZBIZB3xSsE454y6U1gUgh7lrjZCCjz1VWy1Mkn4eVkK1gZD"
-    }
-
-    r = requests.post(url, files=files,data=data)
-    return r.json()
-
-page_id = "1213205911872644"
-access_token = "EAAge1NqZBgGQBRwhfmjNfoZCLVTmZCVsS2UC4OhfdHmUqOgyLSKsTd3WmVZChvrcmrkAS4G32M2WeOiKc1hLSfcrLweW6tau0Wdng214PY9LBdFXqZBmr76i0vtCAJqKN0zfdIqKyBBPXZBm45JOuXePi0fm0ZBP6I7Yxq67NW1abY7f6z21M6qfpEGb2SvCMlfmrQyQ3nE1cn2MZBIZB3xSsE454y6U1gUgh7lrjZCCjz1VWy1Mkn4eVkK1gZD"
-video_path = "output/final_video.mp4"
-caption = "Genesis 1:1 - In the beginning God created the heaven and earth." 
-
-post_video(page_id=page_id,access_token=access_token,video_path=video_path,caption=caption)
