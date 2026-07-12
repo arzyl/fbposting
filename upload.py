@@ -1,7 +1,7 @@
 import requests
 
-verse_text = "Genesis 1:2 - Now the earth was formless and empty, darkness was over the surface of the deep, and the Spirit of God was hovering over the waters."
-token = "EAAge1NqZBgGQBR0qShAdAfZBenXyW6FqcZBN41vZCPqJR0YqKtVhrwErcJ5SwVBiYACtK2srz3lxZA2cWJfKQhZBW1qZCoWFJTNYLKZCntLy3rhZCpYZBkhCZBKglVW9TSTomJ1qUMbzonYgQZA4D66AZAwpWBmWjOMyxtyhQObPVDmZBeOaNJAnMRqGFEp90rnVfeKXmQ6XBeaKdGugu06Id5IKpQdZAHZAdE37zip9imfAdGqKZCZAaCzu0e4KraZBEIi"
+verse_text = input("Description: ")
+token = "EAAge1NqZBgGQBR0UTou3O4tPijb543nlvlDHL4MMBryzWfh47Lj0Bz6X4g0c8in52Lli1gmXLIZAPYU6s0LwyejGUoVhJg05aHY2aBLCZBbkh6iDNtE702CjoEZCpe9CGSshzmBuNMtoj9ZA2OLWZBc9WKv7D8dSWAtkFbRhT3DuC6ZBs6sgpfdqM19DouOesUzMHyZCtiPUK6dZASJ0g2ZBZAc8Rz3"
 def post_video(page_id,access_token, video_path,caption):
     url = f"https://graph.facebook.com/v25.0/1213205911872644/videos"
 
@@ -10,7 +10,7 @@ def post_video(page_id,access_token, video_path,caption):
     }
     data = {
         "description": verse_text,
-        "access_token": token
+        "access_token": token,
     }
 
     r = requests.post(url, files=files,data=data)

@@ -1,7 +1,5 @@
 import os
 import random
-import requests
-import textwrap
 
 from moviepy import (
     VideoFileClip,
@@ -30,17 +28,13 @@ bg_path = os.path.join(backgrounds_folder, random.choice(os.listdir(backgrounds_
 audio = AudioFileClip(song_path)
 
 # -------------------------
-# VERSE TEXT
+# USER INPUT
 # -------------------------
-verses = [
-    "John 3:16 - For God so loved the world.",
-    "Psalm 23:1 - The Lord is my shepherd.",
-    "Philippians 4:13 - I can do all things through Christ.",
-    "Proverbs 3:5 - Trust in the Lord with all your heart."
-]
+verse_author = input("Verse Author (e.g. John 3:16): ")
 
-verse_text = input("What will we share today: " )
-verse_text = verse_text.replace("\\n", "\n")
+input_verse = input("What will we share today: ")
+verse_text = input_verse.replace("\\n", "\n")
+
 # -------------------------
 # BACKGROUND
 # -------------------------
@@ -52,17 +46,18 @@ else:
 video = video.resized(height=720)
 
 # -------------------------
+# SETTINGS
+# -------------------------
+char_duration = 0.10  # Typing speed
+
+padding_x = int(video.w * 0.12)
+
+# -------------------------
 # TYPEWRITER EFFECT
 # -------------------------
-n_chars = len(verse_text)
-char_duration = 0.10  # 🔥 adjust typing speed here
-
 clips = []
-padding_x = int(video.w * 0.12)  # 15% margin
-padding_y = int(video.h * 0.00)
 
-# typing animation
-for i in range(1, n_chars + 1):
+for i in range(1, len(verse_text) + 1):
     txt = verse_text[:i]
 
     clip = TextClip(
@@ -78,13 +73,10 @@ for i in range(1, n_chars + 1):
 
     clips.append(clip)
 
-# -------------------------
-# HOLD FINAL TEXT
-# -------------------------
-typing_duration = n_chars * char_duration
+typing_duration = len(verse_text) * char_duration
 remaining_time = max(0, audio.duration - typing_duration)
 
-final_clip = TextClip(
+final_text = TextClip(
     text=verse_text,
     font_size=60,
     color="white",
@@ -95,15 +87,40 @@ final_clip = TextClip(
     text_align="center"
 ).with_duration(remaining_time)
 
-clips.append(final_clip)
+clips.append(final_text)
 
-# combine typing clips
-txt_clip = concatenate_videoclips(clips).with_position(("center", "center"))
+# Verse typing clip
+txt_clip = (
+    concatenate_videoclips(clips)
+    .with_position(("center", "center"))
+)
 
 # -------------------------
-# COMBINE VIDEO + AUDIO
+# VERSE AUTHOR
 # -------------------------
-final = CompositeVideoClip([video, txt_clip]).with_audio(audio)
+author_clip = (
+    TextClip(
+        text=verse_author,
+        font_size=50,
+        color="yellow",
+        stroke_color="black",
+        stroke_width=2,
+        method="caption",
+        size=(video.w - padding_x, 80),
+        text_align="center"
+    )
+    .with_duration(audio.duration)
+    .with_position(("center", video.h // 3 - 110))
+)
+
+# -------------------------
+# COMBINE
+# -------------------------
+final = CompositeVideoClip([
+    video,
+    author_clip,
+    txt_clip
+]).with_audio(audio)
 
 # -------------------------
 # OUTPUT
@@ -118,5 +135,3 @@ final.write_videofile(
 )
 
 print("Video Created:", output_path)
-
-
